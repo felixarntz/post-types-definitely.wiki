@@ -1,0 +1,2 @@
+_Post Types Definitely_ is just one among a group of _Definitely_ plugins which allow developers to build their admin interfaces more quickly. You might also wanna check out:
+* [Options Definitely](https://github.com/felixarntz/options-definitely) ([Wiki](https://github.com/felixarntz/options-definitely/wiki))
