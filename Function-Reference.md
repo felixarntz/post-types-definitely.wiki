@@ -18,7 +18,7 @@ $meta_values = wpptd_get_metas( 43 );
 ```
 If you use this code in a theme or some other plugin where you are not sure that the _Post Types Definitely_ plugin will be installed and active forever, you should secure the function call to prevent fatal errors like so:
 ```php
-$options = function_exists( 'wpptd_get_metas' ) ? wpptd_get_metas( 43 ) : get_post_meta( 43 );
+$meta_values = function_exists( 'wpptd_get_metas' ) ? wpptd_get_metas( 43 ) : get_post_meta( 43 );
 ```
 
 TODO
