@@ -50,6 +50,8 @@ This property generally works like the `labels` argument of the `register_taxono
 * `choose_from_most_used`: 'Choose from the most used Categories'
 * `parent_item`: 'Parent Category'
 * `parent_item_colon`: 'Parent Category:'
+* `items_list`: 'Categories list'
+* `items_list_navigation`: 'Categories list navigation'
 * `filter_by_item`: 'Filter by Category'
 
 ### `messages`
