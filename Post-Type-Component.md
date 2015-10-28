@@ -279,8 +279,8 @@ Using this array, you can alter the post type's admin list table: You can remove
         * `meta_key`: a string specifying the meta key; this field will be filled automatically depending on the array key, but you may specify it manually too _(optional)_
 * if you prefix a key with 'taxonomy-', the column will display terms of a taxonomy
     * for example, if the key is 'taxonomy-category', the column will display terms for the taxonomy 'category'
-    * if a taxonomy column is added, this taxonomy is automatically filterable
     * the array can have the following fields:
+        * `filterable`: a boolean value whether to add a filter dropdown for it to the top of the screen _(optional)_
         * `taxonomy_slug`: a string specifying the taxonomy slug; this field will be filled automatically depending on the array key, but you may specify it manually too _(optional)_
 * if you prefix a key with 'custom-', the column will display some custom content
     * for example, if the key is 'custom-mytheme_print_column', you must define a function called `mytheme_print_column( $post_id )` which generates the column output
