@@ -7,7 +7,7 @@ This component represents a post type. You will usually use it to create and set
 
 ## Properties
 
-Note that many (but not all) properties work similar to the arguments in the WordPress Core function [`register_post_type()`](https://codex.wordpress.org/Function_Reference/register_post_type). There are some major enhancements though, for example you can completely adjust the post type's admin list table here (including sortable columns, filterable columns, row actions and bulk actions) or you may specify admin messages specific to the post type.
+Note that many (but not all) properties work similar to the arguments in the WordPress Core function [`register_post_type()`](https://codex.wordpress.org/Function_Reference/register_post_type). There are some major enhancements though, for example you can completely adjust the post type's admin list table here (including sortable columns, filterable columns, row actions and bulk actions) or you may specify admin messages specific to the post type. You may also add help tabs to the post type screens.
 
 ### `title`
 
