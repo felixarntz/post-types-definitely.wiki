@@ -63,16 +63,16 @@ This property generally works like the `labels` parameter of the `register_post_
 This property is basically an enhancement of the `labels` property. It allows you to specify custom messages, shown for example when a post of the post type has been updated. Similar to the `labels` property, any message that you don't specify will be auto-generated. You can disable that behavior by setting the property explicitly to `false`. Note that some messages need to contain several placeholders so that they can be used with the `sprintf()` syntax. The following is a list of supported messages (they don't have slugs, but use numeric indices) with their auto-generated values for the 'post' post type:
 
 * `0`: '' (empty value, not used)
-* `1`: 'Post updated. <a href="%s">View Post</a>'
+* `1`: 'Post updated. &lt;a href="%s"&gt;View Post&lt;/a&gt;'
 * `2`: 'Custom field updated.'
 * `3`: 'Custom field deleted.'
 * `4`: 'Post updated.'
 * `5`: 'Post restored to revision from %s'
-* `6`: 'Post published. <a href="%s">View Post</a>'
+* `6`: 'Post published. &lt;a href="%s"&gt;View Post&lt;/a&gt;'
 * `7`: 'Post saved.'
-* `8`: 'Post submitted. <a target="_blank" href="%s">Preview Post</a>'
-* `9`: 'Post scheduled for: <strong>%1$s</strong>. <a target="_blank" href="%2$s">Preview Post</a>'
-* `10`: 'Post draft updated. <a target="_blank" href="%s">Preview Post</a>'
+* `8`: 'Post submitted. &lt;a target="_blank" href="%s"&gt;Preview Post&lt;/a&gt;'
+* `9`: 'Post scheduled for: &lt;strong&gt;%1$s&lt;/strong&gt;. &lt;a target="_blank" href="%2$s"&gt;Preview Post&lt;/a&gt;'
+* `10`: 'Post draft updated. &lt;a target="_blank" href="%s"&gt;Preview Post&lt;/a&gt;'
 
 ### `bulk_messages`
 
