@@ -31,7 +31,7 @@ This should contain the singular name of the post type. If you auto-generate the
 * **Default:** _empty array_
 * _(optional)_
 
-This property generally works like the `labels` parameter of the `register_post_type()` function. However, there is a notable difference here: If a certain label is not specified, it will be generated automatically, using the `title` and `singular_title` properties respectively. This means that you can basically omit the whole property, but you will still have appropriate labels for everything. This is particularly useful if you are creating an English-only site for a client. However, if you're using a translated version of WordPress, there might be issues with the automated labels looking wrong because the grammatical nature of some languages is different / more complicated than in English, you should definitely be aware of that. So if you wanna be a 100% sure to have correct translations, you should provide all the labels manually - or, if you don't want to provide labels at all, you can also deactivate the auto-generation process by setting this property explicitly to `false`. The following is a list of supported labels with their auto-generated values for the 'post' post type:
+This property generally works like the `labels` argument of the `register_post_type()` function. However, there is a notable difference here: If a certain label is not specified, it will be generated automatically, using the `title` and `singular_title` properties respectively. This means that you can basically omit the whole property, but you will still have appropriate labels for everything. This is particularly useful if you are creating an English-only site for a client. However, if you're using a translated version of WordPress, there might be issues with the automated labels looking wrong because the grammatical nature of some languages is different / more complicated than in English, you should definitely be aware of that. So if you wanna be a 100% sure to have correct translations, you should provide all the labels manually - or, if you don't want to provide labels at all, you can also deactivate the auto-generation process by setting this property explicitly to `false`. The following is a list of supported labels with their auto-generated values for the 'post' post type:
 
 * `name`: 'Posts'
 * `singular_name`: 'Post'
@@ -112,7 +112,7 @@ This property allows to override the default 'Enter title here' placeholder whic
 * **Default:** _empty string_
 * _(optional)_
 
-This property works like the `description` parameter of the `register_post_type()` function. If provided, the description will be shown in various locations throughout the WordPress backend.
+This property works like the `description` argument of the `register_post_type()` function. If provided, the description will be shown in various locations throughout the WordPress backend.
 
 ### `public`
 
@@ -120,7 +120,7 @@ This property works like the `description` parameter of the `register_post_type(
 * **Default:** _false_
 * _(optional)_
 
-This property works like the `public` parameter of the `register_post_type()` function. If you're creating a post type that should be available to site visitors on the front end, you should set this to `true`.
+This property works like the `public` argument of the `register_post_type()` function. If you're creating a post type that should be available to site visitors on the front end, you should set this to `true`.
 
 ### `exclude_from_search`
 
@@ -128,7 +128,7 @@ This property works like the `public` parameter of the `register_post_type()` fu
 * **Default:** _opposite value of the `public` property_
 * _(optional)_
 
-This property works like the `exclude_from_search` parameter of the `register_post_type()` function.
+This property works like the `exclude_from_search` argument of the `register_post_type()` function.
 
 ### `publicly_queryable`
 
@@ -136,7 +136,7 @@ This property works like the `exclude_from_search` parameter of the `register_po
 * **Default:** _value of the `public` property_
 * _(optional)_
 
-This property works like the `publicly_queryable` parameter of the `register_post_type()` function.
+This property works like the `publicly_queryable` argument of the `register_post_type()` function.
 
 ### `show_ui`
 
@@ -144,7 +144,7 @@ This property works like the `publicly_queryable` parameter of the `register_pos
 * **Default:** _value of the `public` property_
 * _(optional)_
 
-This property works like the `show_ui` parameter of the `register_post_type()` function.
+This property works like the `show_ui` argument of the `register_post_type()` function.
 
 ### `show_in_menu`
 
@@ -152,7 +152,7 @@ This property works like the `show_ui` parameter of the `register_post_type()` f
 * **Default:** _value of the `show_ui` property_
 * _(optional)_
 
-This property works like the `show_in_menu` parameter of the `register_post_type()` function. However, note that menus are created differently. The post type overview screen will be added to the parent menu component with the priority provided in the post type's `position` property. In other words, if the post type has the lowest `position` value among all the children of the parent menu, it will be the main menu item. Otherwise it will be added as a submenu item. This allows you to easily combine post types with other admin pages into one menu. You should not specify `menu_position` and `menu_icon` properties here since those will be taken from the parent menu.
+This property works like the `show_in_menu` argument of the `register_post_type()` function. However, note that menus are created differently. The post type overview screen will be added to the parent menu component with the priority provided in the post type's `position` property. In other words, if the post type has the lowest `position` value among all the children of the parent menu, it will be the main menu item. Otherwise it will be added as a submenu item. This allows you to easily combine post types with other admin pages into one menu. You should not specify `menu_position` and `menu_icon` properties here since those will be taken from the parent menu.
 
 ### `show_add_new_in_menu`
 
@@ -168,7 +168,7 @@ In WordPress Core, each post type menu contains an 'Add New' submenu item. By se
 * **Default:** _value of the `show_in_menu` property_
 * _(optional)_
 
-This property works like the `show_in_admin_bar` parameter of the `register_post_type()` function.
+This property works like the `show_in_admin_bar` argument of the `register_post_type()` function.
 
 ### `show_in_nav_menus`
 
@@ -176,7 +176,7 @@ This property works like the `show_in_admin_bar` parameter of the `register_post
 * **Default:** _value of the `public` property_
 * _(optional)_
 
-This property works like the `show_in_nav_menus` parameter of the `register_post_type()` function.
+This property works like the `show_in_nav_menus` argument of the `register_post_type()` function.
 
 ### `capability_type`
 
@@ -184,7 +184,7 @@ This property works like the `show_in_nav_menus` parameter of the `register_post
 * **Default:** 'post'
 * _(optional)_
 
-This property works like the `capability_type` parameter of the `register_post_type()` function.
+This property works like the `capability_type` argument of the `register_post_type()` function.
 
 ### `capabilities`
 
@@ -192,7 +192,7 @@ This property works like the `capability_type` parameter of the `register_post_t
 * **Default:** _array constructed by the `capability_type` property_
 * _(optional)_
 
-This property works like the `capabilities` parameter of the `register_post_type()` function.
+This property works like the `capabilities` argument of the `register_post_type()` function.
 
 ### `map_meta_cap`
 
@@ -200,7 +200,7 @@ This property works like the `capabilities` parameter of the `register_post_type
 * **Default:** _null_
 * _(optional)_
 
-This property works like the `map_meta_cap` parameter of the `register_post_type()` function.
+This property works like the `map_meta_cap` argument of the `register_post_type()` function.
 
 ### `hierarchical`
 
@@ -208,7 +208,7 @@ This property works like the `map_meta_cap` parameter of the `register_post_type
 * **Default:** _false_
 * _(optional)_
 
-This property works like the `hierarchical` parameter of the `register_post_type()` function.
+This property works like the `hierarchical` argument of the `register_post_type()` function.
 
 ### `supports`
 
@@ -216,7 +216,7 @@ This property works like the `hierarchical` parameter of the `register_post_type
 * **Default:** _array( 'title', 'editor' )_
 * _(optional)_
 
-This property works like the `supports` parameter of the `register_post_type()` function.
+This property works like the `supports` argument of the `register_post_type()` function.
 
 ### `has_archive`
 
@@ -224,7 +224,7 @@ This property works like the `supports` parameter of the `register_post_type()` 
 * **Default:** _false_
 * _(optional)_
 
-This property works like the `has_archive` parameter of the `register_post_type()` function.
+This property works like the `has_archive` argument of the `register_post_type()` function.
 
 ### `rewrite`
 
@@ -232,7 +232,7 @@ This property works like the `has_archive` parameter of the `register_post_type(
 * **Default:** _null_
 * _(optional)_
 
-This property works like the `rewrite` parameter of the `register_post_type()` function. However, if `null` is provided, _Post Types Definitely_ will set up this property automatically, depending on the `public` property:
+This property works like the `rewrite` argument of the `register_post_type()` function. However, if `null` is provided, _Post Types Definitely_ will set up this property automatically, depending on the `public` property:
 * if the post type is public, `rewrite` will be an array with the following key/value pairs:
     * `slug`: '{{post_type_slug}}' (the post type's slug, with all underscores replaced with dashes)
     * `with_front`: _false_
@@ -245,7 +245,7 @@ This property works like the `rewrite` parameter of the `register_post_type()` f
 * **Default:** _true_
 * _(optional)_
 
-This property works like the `query_var` parameter of the `register_post_type()` function.
+This property works like the `query_var` argument of the `register_post_type()` function.
 
 ### `can_export`
 
@@ -253,7 +253,7 @@ This property works like the `query_var` parameter of the `register_post_type()`
 * **Default:** _true_
 * _(optional)_
 
-This property works like the `can_export` parameter of the `register_post_type()` function.
+This property works like the `can_export` argument of the `register_post_type()` function.
 
 ### `position`
 
