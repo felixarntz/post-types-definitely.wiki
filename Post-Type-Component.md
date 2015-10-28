@@ -170,6 +170,14 @@ In WordPress Core, each post type menu contains an 'Add New' submenu item. By se
 
 This property works like the `show_in_admin_bar` parameter of the `register_post_type()` function.
 
+### `show_in_nav_menus`
+
+* **Type:** _boolean_
+* **Default:** _value of the `public` property_
+* _(optional)_
+
+This property works like the `show_in_nav_menus` parameter of the `register_post_type()` function.
+
 ### `capability_type`
 
 * **Type:** _string/array_
