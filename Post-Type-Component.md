@@ -290,9 +290,9 @@ Using this array, you can alter the post type's admin list table: You can remove
 
 This array allows you to add custom row actions. A row action button will be displayed when you hover over a post's main column in the post type list table. When you click it, the row action (it may be anything) is executed on that post.
 
-* each array key must be the (unique) slug of an action you would like to add, and its value must be an array with the following fields:
+* each array key must be the (unique) slug of a row action you would like to add, and its value must be an array with the following fields:
     * `title`: the title of the row action which is displayed to the user _(required)_
-    * `callback`: the callback function which handles the action _(required)_; the callback function must accept a single parameter `$post_id` and it must either return a string containing some kind of success message or a `WP_Error` object containing some kind of error message
+    * `callback`: the callback function which handles the action _(required)_; the callback function must accept a single parameter `$post_id` (a single post ID as _integer_) and it must either return a string containing some kind of success message or a `WP_Error` object containing some kind of error message
 
 An example callback function could look like the following:
 ```php
@@ -302,11 +302,44 @@ function my_post_type_send_post_title_to_admin( $post_id ) {
     $message = "Dear admin,\n\nthis is a post title on your website:\n\n";
     $message .= get_the_title( $post_id ) . "\n";
     $message .= "\nRegards,\n\nYour WordPress Site\n";
-
+    
+    // note that, in the real world, you should make the strings translatable
     if ( wp_mail( $admin_email, $subject, $message ) ) {
         return 'The post title was sent to the admin successfully.';
     } else {
         return new WP_Error( 'post-title-not-sent', 'The post title could not be sent to the admin.' );
+    }
+}
+```
+
+### `bulk_actions`
+
+* **Type:** _array_
+* **Default:** _empty array_
+* _(optional)_
+
+This array allows you to add custom bulk actions. A bulk action is displayed as an option in the Bulk Action dropdown above/below the post type list table. To execute a bulk action, you need to select one or more posts using the checkboxes before them, select the bulk action you would like to run and then hit 'Apply'. Bulk actions are pretty similar to row actions, except that a bulk action can affect multiple posts at the same time whereas a row action can only affect a single post.
+
+* each array key must be the (unique) slug of a bulk action you would like to add, and its value must be an array with the following fields:
+    * `title`: the title of the bulk action which is displayed in the dropdown _(required)_
+    * `callback`: the callback function which handles the action _(required)_; the callback function must accept a single parameter `$post_ids` (array of _integer_ post IDs) and it must either return a string containing some kind of success message or a `WP_Error` object containing some kind of error message
+
+An example callback function could look like the following (you might wanna compare it to the above example of a row action callback):
+```php
+function my_post_type_send_post_titles_to_admin( $post_ids ) {
+    $admin_email = get_bloginfo( 'admin_email' );
+    $subject = "Some post titles";
+    $message = "Dear admin,\n\nthese are some post titles on your website:\n\n";
+    foreach ( $post_ids as $post_id ) {
+        $message .= get_the_title( $post_id ) . "\n";
+    }
+    $message .= "\nRegards,\n\nYour WordPress Site\n";
+    
+    // note that, in the real world, you should make the strings translatable and use the _n() function here
+    if ( wp_mail( $admin_email, $subject, $message ) ) {
+        return sprintf( '%s post titles were sent to the admin successfully.', count( $post_ids ) );
+    } else {
+        return new WP_Error( 'post-titles-not-sent', sprintf( '%s post titles could not be sent to the admin.', count( $post_ids ) ) );
     }
 }
 ```
