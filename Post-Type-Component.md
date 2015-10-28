@@ -62,7 +62,7 @@ This property generally works like the `labels` parameter of the `register_post_
 
 This property is basically an enhancement of the `labels` property. It allows you to specify custom messages, shown for example when a post of the post type has been updated. Similar to the `labels` property, any message that you don't specify will be auto-generated. You can disable that behavior by setting the property explicitly to `false`. Note that some messages need to contain several placeholders so that they can be used with the `sprintf()` syntax. The following is a list of supported messages (they don't have slugs, but use numeric indices) with their auto-generated values for the 'post' post type:
 
-* `0`: '' (empty value, not used)
+* `0`: _empty string_ (value not used)
 * `1`: 'Post updated. &lt;a href="%s"&gt;View Post&lt;/a&gt;'
 * `2`: 'Custom field updated.'
 * `3`: 'Custom field deleted.'
@@ -281,6 +281,35 @@ Using this array, you can alter the post type's admin list table: You can remove
         * `custom_callback`: a function or method to be called; this field will be filled automatically depending on the array key, but you may specify it manually too; in fact, you have to specify it manually if the callback function can only be defined in array syntax _(optional)_
 * if a key is set to either 'title', 'author', 'comments' or 'date', will refer to a WordPress Core column
     * this is only useful if you want to remove one of these columns; you can do so by specifying _false_ as the value (no array here!)
+
+### `row_actions`
+
+* **Type:** _array_
+* **Default:** _empty array_
+* _(optional)_
+
+This array allows you to add custom row actions. A row action button will be displayed when you hover over a post's main column in the post type list table. When you click it, the row action (it may be anything) is executed on that post.
+
+* each array key must be the (unique) slug of an action you would like to add, and its value must be an array with the following fields:
+    * `title`: the title of the row action which is displayed to the user _(required)_
+    * `callback`: the callback function which handles the action _(required)_; the callback function must accept a single parameter `$post_id` and it must either return a string containing some kind of success message or a `WP_Error` object containing some kind of error message
+
+An example callback function could look like the following:
+```php
+function my_post_type_send_post_title_to_admin( $post_id ) {
+    $admin_email = get_bloginfo( 'admin_email' );
+    $subject = "A post title";
+    $message = "Dear admin,\n\nthis is a post title on your website:\n\n";
+    $message .= get_the_title( $post_id ) . "\n";
+    $message .= "\nRegards,\n\nYour WordPress Site\n";
+
+    if ( wp_mail( $admin_email, $subject, $message ) ) {
+        return 'The post title was sent to the admin successfully.';
+    } else {
+        return new WP_Error( 'post-title-not-sent', 'The post title could not be sent to the admin.' );
+    }
+}
+```
 
 ### `help`
 
