@@ -31,7 +31,7 @@ This should contain the singular name of the taxonomy. If you auto-generate the 
 * **Default:** _empty array_
 * _(optional)_
 
-This property generally works like the `labels` parameter of the `register_taxonomy()` function. However, there is a notable difference here: If a certain label is not specified, it will be generated automatically, using the `title` and `singular_title` properties respectively. This means that you can basically omit the whole property, but you will still have appropriate labels for everything. This is particularly useful if you are creating an English-only site for a client. However, if you're using a translated version of WordPress, there might be issues with the automated labels looking wrong because the grammatical nature of some languages is different / more complicated than in English, you should definitely be aware of that. So if you wanna be a 100% sure to have correct translations, you should provide all the labels manually - or, if you don't want to provide labels at all, you can also deactivate the auto-generation process by setting this property explicitly to `false`. The following is a list of supported labels with their auto-generated values for the 'category' post type:
+This property generally works like the `labels` argument of the `register_taxonomy()` function. However, there is a notable difference here: If a certain label is not specified, it will be generated automatically, using the `title` and `singular_title` properties respectively. This means that you can basically omit the whole property, but you will still have appropriate labels for everything. This is particularly useful if you are creating an English-only site for a client. However, if you're using a translated version of WordPress, there might be issues with the automated labels looking wrong because the grammatical nature of some languages is different / more complicated than in English, you should definitely be aware of that. So if you wanna be a 100% sure to have correct translations, you should provide all the labels manually - or, if you don't want to provide labels at all, you can also deactivate the auto-generation process by setting this property explicitly to `false`. The following is a list of supported labels with their auto-generated values for the 'category' post type:
 
 * `name`: 'Categories'
 * `singular_name`: 'Category'
@@ -74,7 +74,7 @@ This property is basically an enhancement of the `labels` property. It allows yo
 * **Default:** _empty string_
 * _(optional)_
 
-This property works like the `description` parameter of the `register_taxonomy()` function. If provided, the description will be shown in various locations throughout the WordPress backend.
+This property works like the `description` argument of the `register_taxonomy()` function. If provided, the description will be shown in various locations throughout the WordPress backend.
 
 ### `public`
 
@@ -82,7 +82,7 @@ This property works like the `description` parameter of the `register_taxonomy()
 * **Default:** _true_
 * _(optional)_
 
-This property works like the `public` parameter of the `register_taxonomy()` function. If you're creating a taxonomy that should be available to site visitors on the front end, this should be set to `true`.
+This property works like the `public` argument of the `register_taxonomy()` function. If you're creating a taxonomy that should be available to site visitors on the front end, this should be set to `true`.
 
 ### `show_ui`
 
@@ -90,7 +90,7 @@ This property works like the `public` parameter of the `register_taxonomy()` fun
 * **Default:** _value of the `public` property_
 * _(optional)_
 
-This property works like the `show_ui` parameter of the `register_taxonomy()` function.
+This property works like the `show_ui` argument of the `register_taxonomy()` function.
 
 ### `show_in_menu`
 
@@ -98,7 +98,7 @@ This property works like the `show_ui` parameter of the `register_taxonomy()` fu
 * **Default:** _value of the `show_ui` property_
 * _(optional)_
 
-This property works like the `show_in_menu` parameter of the `register_taxonomy()` function. The position of the taxonomy in the post type submenu is determined by its `position` property.
+This property works like the `show_in_menu` argument of the `register_taxonomy()` function. The position of the taxonomy in the post type submenu is determined by its `position` property.
 
 ### `show_in_nav_menus`
 
@@ -106,7 +106,7 @@ This property works like the `show_in_menu` parameter of the `register_taxonomy(
 * **Default:** _value of the `public` property_
 * _(optional)_
 
-This property works like the `show_in_nav_menus` parameter of the `register_taxonomy()` function.
+This property works like the `show_in_nav_menus` argument of the `register_taxonomy()` function.
 
 ### `show_tagcloud`
 
@@ -114,7 +114,7 @@ This property works like the `show_in_nav_menus` parameter of the `register_taxo
 * **Default:** _value of the `show_ui` property_
 * _(optional)_
 
-This property works like the `show_tagcloud` parameter of the `register_taxonomy()` function.
+This property works like the `show_tagcloud` argument of the `register_taxonomy()` function.
 
 ### `show_in_quick_edit`
 
@@ -122,7 +122,7 @@ This property works like the `show_tagcloud` parameter of the `register_taxonomy
 * **Default:** _value of the `show_ui` property_
 * _(optional)_
 
-This property works like the `show_in_quick_edit` parameter of the `register_taxonomy()` function.
+This property works like the `show_in_quick_edit` argument of the `register_taxonomy()` function.
 
 ### `show_admin_column`
 
@@ -130,7 +130,7 @@ This property works like the `show_in_quick_edit` parameter of the `register_tax
 * **Default:** _false_
 * _(optional)_
 
-This property works like the `show_admin_column` parameter of the `register_taxonomy()` function. It is only used as a default though. A custom post type that is connected to the taxonomy may override this functionality.
+This property works like the `show_admin_column` argument of the `register_taxonomy()` function. It is only used as a default though. A custom post type that is connected to the taxonomy may override this functionality.
 
 ### `capabilities`
 
@@ -138,7 +138,7 @@ This property works like the `show_admin_column` parameter of the `register_taxo
 * **Default:** _array( 'manage_terms' => 'manage_categories', 'edit_terms' => 'manage_categories', 'delete_terms' => 'manage_categories', 'assign_terms' => 'edit_posts' )_
 * _(optional)_
 
-This property works like the `capabilities` parameter of the `register_taxonomy()` function.
+This property works like the `capabilities` argument of the `register_taxonomy()` function.
 
 ### `hierarchical`
 
@@ -146,7 +146,7 @@ This property works like the `capabilities` parameter of the `register_taxonomy(
 * **Default:** _false_
 * _(optional)_
 
-This property works like the `hierarchical` parameter of the `register_taxonomy()` function.
+This property works like the `hierarchical` argument of the `register_taxonomy()` function.
 
 ### `rewrite`
 
@@ -154,7 +154,7 @@ This property works like the `hierarchical` parameter of the `register_taxonomy(
 * **Default:** _null_
 * _(optional)_
 
-This property works like the `rewrite` parameter of the `register_taxonomy()` function. However, if `null` is provided, _Post Types Definitely_ will set up this property automatically, depending on the `public` property:
+This property works like the `rewrite` argument of the `register_taxonomy()` function. However, if `null` is provided, _Post Types Definitely_ will set up this property automatically, depending on the `public` property:
 * if the taxonomy is public, `rewrite` will be an array with the following key/value pairs:
     * `slug`: '{{taxonomy_slug}}' (the taxonomy's slug, with all underscores replaced with dashes)
     * `with_front`: _true_
@@ -168,7 +168,7 @@ This property works like the `rewrite` parameter of the `register_taxonomy()` fu
 * **Default:** _true_
 * _(optional)_
 
-This property works like the `query_var` parameter of the `register_taxonomy()` function.
+This property works like the `query_var` argument of the `register_taxonomy()` function.
 
 ### `sort`
 
@@ -176,7 +176,7 @@ This property works like the `query_var` parameter of the `register_taxonomy()` 
 * **Default:** _null_
 * _(optional)_
 
-This property works like the `sort` parameter of the `register_taxonomy()` function.
+This property works like the `sort` argument of the `register_taxonomy()` function.
 
 ### `position`
 
