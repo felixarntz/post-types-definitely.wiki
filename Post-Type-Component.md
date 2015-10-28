@@ -343,6 +343,7 @@ function my_post_type_send_post_titles_to_admin( $post_ids ) {
     }
 }
 ```
+A note to those who care about it: WordPress Core currently does not natively support custom bulk actions, so the implementation here is kind of hacky and, in terms of the UI, relies on a few lines of JavaScript. Just something to be aware of :)
 
 ### `help`
 
