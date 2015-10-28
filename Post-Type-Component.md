@@ -51,6 +51,9 @@ This property generally works like the `labels` argument of the `register_post_t
 * `set_featured_image`: 'Set featured Post Image'
 * `remove_featured_image`: 'Remove featured Post Image'
 * `use_featured_image`: 'Use as featured Post Image'
+* `items_list`: 'Posts list'
+* `items_list_navigation`: 'Posts list navigation'
+* `filter_items_list`: 'Filter Posts list'
 * `insert_into_item`: 'Insert into Post content'
 * `uploaded_to_this_item`: 'Uploaded to this Post'
 
