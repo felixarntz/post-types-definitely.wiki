@@ -55,7 +55,89 @@ Since it sometimes makes sense to attach a taxonomy to multiple post types, you 
 
 The following code will create a new admin menu for a custom post type 'event'. That post type is connected to a custom taxonomy 'event_type', and it contains a custom metabox with three fields, two date and time picker ('datetime') fields and a text ('text') field.
 
-TODO
+Note that this example also shows some of the enhancements of _Post Types Definitely_, for example adding/removing columns to the admin list table or adding a custom row action.
+
+```php
+function myplugin_add_event_post_type( $wpptd ) {
+    $wpptd->add_components( array(
+        // this is the menu for the post type
+        'myplugin_event_menu'     => array(
+            'label'                   => __( 'Events', 'myplugin' ),
+            'icon'                    => plugin_dir_url( __FILE__ ) . '/assets/menu-icon.png',
+            'position'                => 4.817,
+            // all post types that should belong to that menu go into the following array
+            'post_types'              => array(
+                // this is the definition of the post type, accessible as a submenu item in the menu
+                'event'                   => array(
+                    'title'                   => __( 'Events', 'myplugin' ),
+                    'singular_title'          => __( 'Event', 'myplugin' ),
+                    'enter_title_here'        => __( 'Enter Event title', 'myplugin' ),
+                    'public'                  => true,
+                    'supports'                => array( 'title', 'editor', 'thumbnail' ),
+                    'table_columns'           => array(
+                        'date'                    => false,
+                        'taxonomy-event_type'     => array(
+                            'filterable'              => true,
+                            'sortable'                => true,
+                        ),
+                        'meta-location'           => array(
+                            'filterable'              => true,
+                            'sortable'                => true,
+                        ),
+                        'meta-start_date'         => array(
+                            'sortable'                => true,
+                        ),
+                    ),
+                    'row_actions'             => array(
+                        'notify_attendees'        => array(
+                            'title'                   => __( 'Send Email to Attendees', 'myplugin' ),
+                            'callback'                => 'myplugin_notify_attendees',
+                        ),
+                    ),
+                    // all taxonomies that should belong to that post type go into the following array
+                    'taxonomies'              => array(
+                        // this is the definition of a taxonomy, available for the above post type
+                        'event_type'              => array(
+                            'title'                   => __( 'Event Types', 'myplugin' ),
+                            'singular_title'          => __( 'Event Type', 'myplugin' ),
+                            'public'                  => true,
+                        ),
+                    ),
+                    // all metaboxes that should belong to that post type go into the following array
+                    'metaboxes'               => array(
+                        // this is a metabox for that post type, accessible in the post editing screen
+                        'event_information'       => array(
+                            'title'                   => __( 'Event Information', 'myplugin' ),
+                            'description'             => __( 'Here you can define general information about the event.', 'myplugin' ),
+                            'context'                 => 'normal',
+                            'priority'                => 'default',
+                            // all fields that should belong to that metabox go into the following array
+                            'fields'                  => array(
+                                // this is a meta field in the metabox
+                                'start_date'              => array(
+                                    'title'                   => __( 'Start Date', 'myplugin' ),
+                                    'type'                    => 'datetime',
+                                ),
+                                // another meta field in the metabox
+                                'end_date'                => array(
+                                    'title'                   => __( 'End Date', 'myplugin' ),
+                                    'type'                    => 'datetime',
+                                ),
+                                // yet another field in the metabox
+                                'location'                => array(
+                                    'title'                   => __( 'Location', 'myplugin' ),
+                                    'type'                    => 'text',
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    ), 'myplugin' );
+}
+add_action( 'wpptd', 'myplugin_add_event_post_type' );
+```
 
 This should give you an understanding of how you can use _Post Types Definitely_ to create post types, taxonomies and related UI elements.
 
