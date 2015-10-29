@@ -1,6 +1,6 @@
 The following functions provide the recommended way to access data which is managed by _Post Types Definitely_. If you don't like to use them, you can of course still continue using the respective WordPress Core methods.
 
-## `wpptd_get_post_metas( $id, $single = null, $formatted = false )`
+## `wpptd_get_post_meta_values( $id, $single = null, $formatted = false )`
 
 * **Parameters:**
     * `$id` _(required)_: _integer_ (post ID to retrieve meta values for)
@@ -14,14 +14,14 @@ This method allows you to retrieve all meta values (registered with _Post Types 
 
 Let's say, you registered a post type called 'event' with some metaboxes and fields inside it. If there is an event post with the ID 43, you could retrieve all those meta values like so:
 ```php
-$meta_values = wpptd_get_post_metas( 43 );
+$meta_values = wpptd_get_post_meta_values( 43 );
 ```
 If you use this code in a theme or some other plugin where you are not sure that the _Post Types Definitely_ plugin will be installed and active forever, you should secure the function call to prevent fatal errors like so:
 ```php
-$meta_values = function_exists( 'wpptd_get_post_metas' ) ? wpptd_get_post_metas( 43 ) : get_post_meta( 43 );
+$meta_values = function_exists( 'wpptd_get_post_meta_values' ) ? wpptd_get_post_meta_values( 43 ) : get_post_meta( 43 );
 ```
 
-## `wpptd_get_post_meta( $id, $meta_key, $single = null, $formatted = false )`
+## `wpptd_get_post_meta_value( $id, $meta_key, $single = null, $formatted = false )`
 
 * **Parameters:**
     * `$id` _(required)_: _integer_ (post ID to retrieve a specific meta value for)
@@ -30,15 +30,15 @@ $meta_values = function_exists( 'wpptd_get_post_metas' ) ? wpptd_get_post_metas(
     * `$formatted` _(optional)_: _boolean_ (whether to format the value for outputting it, default is _false_)
 * **Return Value:** _mixed_ (the meta value for the meta key)
 
-This method allows you to retrieve a single meta value (registered with _Post Types Definitely_) for a single post. It works almost similar to the WordPress Core function `get_post_meta()`. A difference is that the `$single` parameter should rarely be used (i.e. leave it to _null_) - since all the necessary information is already specified from adding the meta field component, _Post Types Definitely_ can automatically detect whether this value should be an array or not. If you set the value to _true_, you force the value to be returned as an array while, by setting it to _false_, you force it to not be an array. The parameter is here for compatibility reasons, but you should ignore it. Like wpod_get_post_metas(), it supports a `$formatted` parameter which controls whether the meta value you should be pre-formatted ready to print it out to the user. As written above, use this feature with caution - in most cases you should take care of formatting option values yourself.
+This method allows you to retrieve a single meta value (registered with _Post Types Definitely_) for a single post. It works almost similar to the WordPress Core function `get_post_meta()`. A difference is that the `$single` parameter should rarely be used (i.e. leave it to _null_) - since all the necessary information is already specified from adding the meta field component, _Post Types Definitely_ can automatically detect whether this value should be an array or not. If you set the value to _true_, you force the value to be returned as an array while, by setting it to _false_, you force it to not be an array. The parameter is here for compatibility reasons, but you should ignore it. Like wpod_get_post_meta_values(), it supports a `$formatted` parameter which controls whether the meta value you should be pre-formatted ready to print it out to the user. As written above, use this feature with caution - in most cases you should take care of formatting option values yourself.
 
 ### Example:
 
 Let's say, you registered a post type called 'event' and it contains a field with the slug `start_date` (the field slug is, at the same time, the meta key). If there is an event post with the ID 43, you could retrieve the field's meta value like so:
 ```php
-$start_date = wpptd_get_post_meta( 43, 'start_date' );
+$start_date = wpptd_get_post_meta_value( 43, 'start_date' );
 ```
 If you use this code in a theme or some other plugin where you are not sure that the _Post Types Definitely_ plugin will be installed and active forever, you should secure the function call to prevent fatal errors like so:
 ```php
-$start_date = function_exists( 'wpptd_get_post_meta' ) ? wpptd_get_post_meta( 43, 'start_date' ) : get_post_meta( 43, 'start_date', true /* might be set to false depending on what you need here */ );
+$start_date = function_exists( 'wpptd_get_post_meta_value' ) ? wpptd_get_post_meta_value( 43, 'start_date' ) : get_post_meta( 43, 'start_date', true /* might be set to false depending on what you need here */ );
 ```
