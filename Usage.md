@@ -1,1 +1,66 @@
+Although you need to be able to write some PHP code to use _Post Types Definitely_, setting up post types with taxonomies, metaboxes and fields should be quite straightforward. All you need to know is:
+
+* how to hook into a WordPress action
+* how to call a single class function
+* how to handle an array
+
+Below you find an introduction on how to use _Post Types Definitely_. If you are interested in a general, deeper overview of how to use the _Definitely_ plugins, make sure to check out the [_WPDLib_ guide](https://github.com/felixarntz/wpdlib/wiki/Usage).
+
+## Registering components
+
+To register your own UI components using _Post Types Definitely_, you need to perform the following steps:
+
+* write a new function that accepts a single parameter `$wpptd`
+```php
+function myplugin_register_post_types_and_taxonomies( $wpptd ) {
+    
+}
+```
+* hook the function into the `wpptd` action
+```php
+function myplugin_register_post_types_and_taxonomies( $wpptd ) {
+    
+}
+add_action( 'wpptd', 'myplugin_register_post_types_and_taxonomies' );
+```
+* call the `add_components()` method of the `$wpptd` object, providing an array with all the nested components as the first parameter and a scope referring to your plugin/theme as the second parameter
+```php
+function myplugin_register_post_types_and_taxonomies( $wpptd ) {
+    $wpptd->add_components( array(
+        // components go in here
+    ), 'myplugin' );
+}
+add_action( 'wpptd', 'myplugin_register_post_types_and_taxonomies' );
+```
+
+**Important:** Never place the code to register components into a function which is executed on a specific hook. The 'wpptd' action is run very early (on the 'after_setup_theme' action with a low priority) to ensure the data is available as soon as possible. By hooking it into 'after_setup_theme', it still allows both plugin and theme developers to use the hook.
+
+## Components in _Post Types Definitely_
+
+Each component consists of a slug (array key) and an array of properties (the array value to the slug). Every type of component has a different set of supported properties. You can find a detailed reference of all the components and their properties in the menu of this Wiki.
+
+Components can be nested (i.e. a component can be a child of another component). There is a predefined component hierarchy though, so not every component can be a child or parent of any other. The component hierarchy of _Post Types Definitely_ is the following:
+
+* Menu
+    * PostType
+        * Taxonomy
+        * Metabox
+            * Field
+
+This means that, for example, the components you put at the top level of your components array must always be components of type 'Menu'. To nest a component into another one, you have to include an additional array key in the parent's properties array which is a plural string that refers to the type of the component you're adding. For example, if you want to include one or more Metabox components in a PostType component, you need to add an array with the key 'metaboxes' in the post type's properties and put all the metaboxes inside it. But now, enough for the talking - examples probably show you more than the most eloquently written documentation can.
+
+Since it sometimes makes sense to attach a taxonomy to multiple post types, you can do so in _Post Types Definitely_ as well: You only need to specify the array of taxonomy properties in one place and then, for all other post types where you need this taxonomy, simply specify the same taxonomy slug as key and as a value just a boolean _true_. This will result in the taxonomy object being only created once, but then added to all post types where you need it.
+
+## Example
+
+The following code will create a new admin menu for a custom post type 'event'. That post type is connected to a custom taxonomy 'event_type', and it contains a custom metabox with three fields, two date and time picker ('datetime') fields and a text ('text') field.
+
 TODO
+
+This should give you an understanding of how you can use _Post Types Definitely_ to create post types, taxonomies and related UI elements.
+
+By the way, you can also add components to already existing components, simply by using the slug of an existing component. If you do so, your new nested components will be added to the original component as well. Moreover, WordPress Core elements are often detected automatically (even though WordPress Core obviously does not use components like _Post Types Definitely_ does). An example? In the above code, change the slug of the menu to a slug of a WordPress Core menu, for example 'posts'. No longer will your post type menu appear in a custom menu, but as a submenu in the WordPress Core 'Posts' menu. Note that you may remove the three menu properties 'label', 'icon' and 'position' now (since you only need those when actually setting up a new menu component).
+
+## Retrieving meta values
+
+All meta values in _Post Types Definitely_ can be retrived using the WordPress Core function `get_post_meta()`, like always, or you could use the two utility functions _Post Types Definitely_ provides. For example, let's say you used the above code in your plugin and you had a post of post type 'event' with ID 43 on your site. Then you could call `wpptd_get_post_metas( 43 )` to retrieve an array containing the keys 'start_date', 'end_date' and 'location', alongside with their current values. You can also access a specific meta value directly, for example you could call `wpptd_get_post_meta( 43, 'start_date' )` to only retrieve the value of the 'start_date' field. You find more details about these functions in the function reference of this Wiki.
