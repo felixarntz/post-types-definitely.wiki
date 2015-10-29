@@ -55,7 +55,7 @@ Since it sometimes makes sense to attach a taxonomy to multiple post types, you 
 
 The following code will create a new admin menu for a custom post type 'event'. That post type is connected to a custom taxonomy 'event_type', and it contains a custom metabox with three fields, two date and time picker ('datetime') fields and a text ('text') field.
 
-Note that this example also shows some of the enhancements of _Post Types Definitely_, for example adding/removing columns to the admin list table or adding a custom row action.
+Note that this example also shows some of the enhancements of _Post Types Definitely_, for example adding/removing columns to the admin list table or adding a custom row action. You can find out more about these in the Post Type Component Reference.
 
 ```php
 function myplugin_add_event_post_type( $wpptd ) {
