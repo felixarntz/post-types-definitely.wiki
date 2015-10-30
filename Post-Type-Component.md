@@ -287,7 +287,7 @@ Using this array, you can alter the post type's admin list table: You can remove
         * `sortable`: a boolean value whether this taxonomy column should be sortable _(optional)_
         * `taxonomy_slug`: a string specifying the taxonomy slug; this field will be filled automatically depending on the array key, but you may specify it manually too _(optional)_
 * if you prefix a key with 'custom-', the column will display some custom content
-    * for example, if the key is 'custom-mytheme_print_column', you must define a function called `mytheme_print_column( $post_id )` which generates the column output
+    * for example, if the key is 'custom-mytheme_print_column', you must define a function called `mytheme_print_column( $post_id )` which generates the column output for the post with ID `$post_id`
     * the array can have the following fields:
         * `title`: a string to use as the column title _(required)_
         * `custom_callback`: a function or method to be called; this field will be filled automatically depending on the array key, but you may specify it manually too; in fact, you have to specify it manually if the callback function can only be defined in array syntax _(optional)_
