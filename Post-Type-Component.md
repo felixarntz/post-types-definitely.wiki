@@ -25,6 +25,14 @@ This title should contain the plural name of the post type. If you auto-generate
 
 This should contain the singular name of the post type. If you auto-generate the post type labels, they will use this title. Note that if you don't specify a singular title, _Post Types Definitely_ will try to generate it from the post type slug (or, if set, the title) which is not what you want in most cases.
 
+### `title_gender`
+
+* **Type:** _string_
+* **Default: 'm'
+* _(optional)_
+
+This property only needs to be used if you would like to auto-generate the post type labels. Since many languages differentiate between the gender of a noun, setting this value appropriately will allow a more accurate auto-generation for the labels. It is recommended to always set it though, even if you specify all the labels manually. You can set the value to either 'm' (for masculine), 'f' (for feminine) or 'n' (for neuter).
+
 ### `labels`
 
 * **Type:** _array_
