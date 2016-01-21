@@ -31,7 +31,7 @@ This should contain the singular name of the post type. If you auto-generate the
 * **Default: 'm'
 * _(optional)_
 
-This property only needs to be used if you would like to auto-generate the post type labels. Since many languages differentiate between the gender of a noun, setting this value appropriately will allow a more accurate auto-generation for the labels. It is recommended to always set it though, even if you specify all the labels manually. You can set the value to either 'm' (for masculine), 'f' (for feminine) or 'n' (for neuter).
+This property only needs to be used if you would like to auto-generate the post type labels (see below). Since many languages differentiate between the gender of a noun, setting this value appropriately will allow a more accurate auto-generation for the labels. It is recommended to always set it though, even if you specify all the labels manually. You can set the value to either 'm' (for masculine), 'f' (for feminine) or 'n' (for neuter).
 
 ### `labels`
 
