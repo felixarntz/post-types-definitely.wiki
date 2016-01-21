@@ -3,7 +3,7 @@
 * **Possible parents:** `WPPTD\Components\Metabox`
 * **Possible children:** none
 
-This component represents a meta field in the WordPress backend. It takes care of rendering the field as well as validating and storing the meta value. The slug of the field will, at the same time, be the meta key. In other words, if you want to retrieve a field's current value, you should call `wpptd_get_post_meta( $post_id, $field_slug )`.
+This component represents a post meta field in the WordPress backend. It takes care of rendering the field as well as validating and storing the post meta value. The slug of the field will, at the same time, be the meta key. In other words, if you want to retrieve a field's current value, you should call `wpptd_get_post_meta( $post_id, $field_slug )`.
 
 ## Properties
 
