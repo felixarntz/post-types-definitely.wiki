@@ -5,6 +5,8 @@
 
 This component represents a metabox in a post editing screen of a specific post type. A metabox can group meta fields together and is draggable and toggable.
 
+Note that, while there is an additional class `WPPTD\Components\TermMetabox`, it works exactly like this default metabox class, in fact it is a subclass of it. The reason it exists is the need for some adjustments when using term meta instead of post meta.
+
 ## Properties
 
 ### `title`
