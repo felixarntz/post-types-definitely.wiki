@@ -53,9 +53,9 @@ Since it sometimes makes sense to attach a taxonomy to multiple post types, you 
 
 ## Example
 
-The following code will create a new admin menu for a custom post type 'event'. That post type is connected to a custom taxonomy 'event_type', and it contains a custom metabox with three fields, two date and time picker ('datetime') fields and a text ('text') field.
+The following code will create a new admin menu for a custom post type 'event'. That post type contains a custom metabox with four fields, a text ('text') field, two date and time picker ('datetime') fields and a map picker ('map') field. The post type furthermore is connected to a custom taxonomy called 'event_type'. This taxonomy also contains a custom metabox, with one field which is a WordPress media picker ('media') field.
 
-Note that this example also shows some of the enhancements of _Post Types Definitely_, for example adding/removing columns to the admin list table or adding a custom row action. You can find out more about these in the Post Type Component Reference.
+Note that this example also shows some of the enhancements of _Post Types Definitely_, for example adding/removing columns to the admin list table or adding a custom row action. You can find out more about these in the Post Type Component Reference and Taxonomy Component Reference respectively.
 
 ```php
 function myplugin_add_event_post_type( $wpptd ) {
@@ -94,15 +94,6 @@ function myplugin_add_event_post_type( $wpptd ) {
                             'callback'                => 'myplugin_notify_attendees',
                         ),
                     ),
-                    // all taxonomies that should belong to that post type go into the following array
-                    'taxonomies'              => array(
-                        // this is the definition of a taxonomy, available for the above post type
-                        'event_type'              => array(
-                            'title'                   => __( 'Event Types', 'myplugin' ),
-                            'singular_title'          => __( 'Event Type', 'myplugin' ),
-                            'public'                  => true,
-                        ),
-                    ),
                     // all metaboxes that should belong to that post type go into the following array
                     'metaboxes'               => array(
                         // this is a metabox for that post type, accessible in the post editing screen
@@ -114,19 +105,58 @@ function myplugin_add_event_post_type( $wpptd ) {
                             // all fields that should belong to that metabox go into the following array
                             'fields'                  => array(
                                 // this is a meta field in the metabox
+                                'tagline'                 => array(
+                                    'title'                   => __( 'Tagline', 'myplugin' ),
+                                    'type'                    => 'text',
+                                ),
+                                // another meta field in the metabox
                                 'start_date'              => array(
                                     'title'                   => __( 'Start Date', 'myplugin' ),
                                     'type'                    => 'datetime',
                                 ),
-                                // another meta field in the metabox
+                                // yet another meta field in the metabox
                                 'end_date'                => array(
                                     'title'                   => __( 'End Date', 'myplugin' ),
                                     'type'                    => 'datetime',
                                 ),
-                                // yet another field in the metabox
+                                // one more field in the metabox
                                 'location'                => array(
                                     'title'                   => __( 'Location', 'myplugin' ),
-                                    'type'                    => 'text',
+                                    'type'                    => 'map',
+                                    'store'                   => 'address',
+                                ),
+                            ),
+                        ),
+                    ),
+                    // all taxonomies that should belong to that post type go into the following array
+                    'taxonomies'              => array(
+                        // this is the definition of a taxonomy, available for the above post type
+                        'event_type'              => array(
+                            'title'                   => __( 'Event Types', 'myplugin' ),
+                            'singular_title'          => __( 'Event Type', 'myplugin' ),
+                            'public'                  => true,
+                            'table_columns'           => array(
+                                'meta-type_image'         => array(
+                                    'title'                   => __( 'Image', 'myplugin' ),
+                                ),
+                            ),
+                            'metaboxes'               => array(
+                                // this is a metabox for that taxonomy, accessible in the term editing screen
+                                'event_type_information'  => array(
+                                    'title'                  => __( 'Event Type Information', 'myplugin' ),
+                                    'description'            => __( 'Here you can define general information about the event type.', 'myplugin' ),
+                                    'context'                => 'normal',
+                                    'priority'               => 'high',
+                                    // all fields that should belong to that metabox go into the following array
+                                    'fields'                  => array(
+                                        // this is a meta field in the metabox
+                                        'type_image'              => array(
+                                            'title'                   => __( 'Event Type Image', 'myplugin' ),
+                                            'type'                    => 'media',
+                                            'store'                   => 'url',
+                                            'mime_types'              => 'image',
+                                        ),
+                                    ),
                                 ),
                             ),
                         ),
@@ -145,4 +175,6 @@ By the way, you can also add components to already existing components, simply b
 
 ## Retrieving meta values
 
-All meta values in _Post Types Definitely_ can be retrieved using the WordPress Core function `get_post_meta()`, like always, or you could use the two utility functions _Post Types Definitely_ provides. For example, let's say you used the above code in your plugin and you had a post of post type 'event' with ID 43 on your site. Then you could call `wpptd_get_post_meta_values( 43 )` to retrieve an array containing the keys 'start_date', 'end_date' and 'location', alongside with their current values. You can also access a specific meta value directly, for example you could call `wpptd_get_post_meta_value( 43, 'start_date' )` to only retrieve the value of the 'start_date' field. You find more details about these functions in the function reference of this Wiki.
+All post meta values in _Post Types Definitely_ can be retrieved using the WordPress Core function `get_post_meta()`, like always, or you could use the two utility functions _Post Types Definitely_ provides. For example, let's say you used the above code in your plugin and you had a post of post type 'event' with ID 43 on your site. Then you could call `wpptd_get_post_meta_values( 43 )` to retrieve an array containing the keys 'tagline', 'start_date', 'end_date' and 'location', alongside with their current values. You can also access a specific meta value directly, for example you could call `wpptd_get_post_meta_value( 43, 'tagline' )` to only retrieve the value of the 'tagline' field. You find more details about these functions and why they're useful in the function reference of this Wiki.
+
+The same applies for getting term meta values. While you can use the WordPress Core function `get_term_meta()`, using the _Post Types Definitely_ functions `wpptd_get_term_meta_values()` and `wpptd_get_term_meta_value()` respectively has some benefits over the core function. You find more details about these functions and why they're useful in the function reference of this Wiki.
