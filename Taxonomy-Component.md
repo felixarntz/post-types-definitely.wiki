@@ -25,6 +25,14 @@ This title should contain the plural name of the taxonomy. If you auto-generate 
 
 This should contain the singular name of the taxonomy. If you auto-generate the taxonomy labels, they will use this title. Note that if you don't specify a singular title, _Post Types Definitely_ will try to generate it from the taxonomy slug (or, if set, the title) which is not what you want in most cases.
 
+### `title_gender`
+
+* **Type:** _string_
+* **Default: 'm'
+* _(optional)_
+
+This property only needs to be used if you would like to auto-generate the taxonomy labels (see below). Since many languages differentiate between the gender of a noun, setting this value appropriately will allow a more accurate auto-generation for the labels. It is recommended to always set it though, even if you specify all the labels manually. You can set the value to either 'm' (for masculine), 'f' (for feminine) or 'n' (for neuter).
+
 ### `labels`
 
 * **Type:** _array_
@@ -187,6 +195,90 @@ This property works like the `sort` argument of the `register_taxonomy()` functi
 * _(optional)_
 
 A number that specifies the position of the taxonomy's submenu item in its post type menu. Components with lower positions are displayed before components with higher positions.
+
+### `table_columns`
+
+* **Type:** _array_
+* **Default:** _empty array_
+* _(optional)_
+
+Using this array, you can alter the taxonomy's admin list table: You can remove core columns, add custom (sortable) columns for meta fields or something else and add filters for meta fields. Columns will appear in the order you specify them. Each item in the array must have a key and a value where the value is another array itself. Depending on what kind of content you would like to have in the table column, the key must have a certain format. The following formats are available:
+* if you prefix a key with 'meta-', the column will display a meta field value
+    * for example, if the key is 'meta-term_color', the column will display values for the meta key 'term_color'
+    * the array can have the following fields:
+        * `title`: a string to use as the column title _(optional)_
+        * `sortable`: a boolean value whether this meta column should be sortable (this functionality will be build into the plugin when WordPress supports meta queries on terms) _(optional)_
+        * `meta_key`: a string specifying the meta key; this field will be filled automatically depending on the array key, but you may specify it manually too _(optional)_
+* if you prefix a key with 'custom-', the column will display some custom content
+    * for example, if the key is 'custom-mytheme_print_column', you must define a function called `mytheme_print_column( $term_id )` which generates the column output for the term with ID `$term_id`
+    * the array can have the following fields:
+        * `title`: a string to use as the column title _(required)_
+        * `custom_callback`: a function or method to be called; this field will be filled automatically depending on the array key, but you may specify it manually too; in fact, you have to specify it manually if the callback function can only be defined in array syntax _(optional)_
+* if a key is set to either 'name', 'description', 'slug', 'links' or 'posts', it will refer to a WordPress Core column
+    * this is only useful if you want to remove one of these columns; you can do so by specifying _false_ as the value (no array here!)
+
+### `row_actions`
+
+* **Type:** _array_
+* **Default:** _empty array_
+* _(optional)_
+
+This array allows you to add custom row actions. A row action button will be displayed when you hover over a term's main column in the taxonomy list table. When you click it, the row action (it may be anything) is executed on that term.
+
+* each array key must be the (unique) slug of a row action you would like to add, and its value must be an array with the following fields:
+    * `title`: the title of the row action which is displayed to the user _(required)_
+    * `callback`: the callback function which handles the action _(required)_; the callback function must accept a single parameter `$term_id` (a single term ID as _integer_) and it must either return a string containing some kind of success message or a `WP_Error` object containing some kind of error message
+
+An example callback function could look like the following:
+```php
+function my_taxonomy_send_term_name_to_admin( $term_id ) {
+    $admin_email = get_bloginfo( 'admin_email' );
+    $subject = "A term name";
+    $message = "Dear admin,\n\nthis is a term name on your website:\n\n";
+    $message .= get_term( $term_id )->name . "\n";
+    $message .= "\nRegards,\n\nYour WordPress Site\n";
+    
+    // note that, in the real world, you should make the strings translatable
+    if ( wp_mail( $admin_email, $subject, $message ) ) {
+        return 'The term name was sent to the admin successfully.';
+    } else {
+        return new WP_Error( 'term-name-not-sent', 'The term name could not be sent to the admin.' );
+    }
+}
+```
+
+### `bulk_actions`
+
+* **Type:** _array_
+* **Default:** _empty array_
+* _(optional)_
+
+This array allows you to add custom bulk actions. A bulk action is displayed as an option in the Bulk Action dropdown above/below the taxonomy list table. To execute a bulk action, you need to select one or more posts using the checkboxes before them, select the bulk action you would like to run and then hit 'Apply'. Bulk actions are pretty similar to row actions, except that a bulk action can affect multiple terms at the same time whereas a row action can only affect a single term.
+
+* each array key must be the (unique) slug of a bulk action you would like to add, and its value must be an array with the following fields:
+    * `title`: the title of the bulk action which is displayed in the dropdown _(required)_
+    * `callback`: the callback function which handles the action _(required)_; the callback function must accept a single parameter `$term_ids` (array of _integer_ term IDs) and it must either return a string containing some kind of success message or a `WP_Error` object containing some kind of error message
+
+An example callback function could look like the following (you might wanna compare it to the above example of a row action callback):
+```php
+function my_taxonomy_send_term_names_to_admin( $post_ids ) {
+    $admin_email = get_bloginfo( 'admin_email' );
+    $subject = "Some term names";
+    $message = "Dear admin,\n\nthese are some term names on your website:\n\n";
+    foreach ( $term_ids as $term_id ) {
+        $message .= get_term( $term_id )->name . "\n";
+    }
+    $message .= "\nRegards,\n\nYour WordPress Site\n";
+    
+    // note that, in the real world, you should make the strings translatable and use the _n() function here
+    if ( wp_mail( $admin_email, $subject, $message ) ) {
+        return sprintf( '%s term names were sent to the admin successfully.', count( $term_ids ) );
+    } else {
+        return new WP_Error( 'term-names-not-sent', sprintf( '%s term names could not be sent to the admin.', count( $pterm_ids ) ) );
+    }
+}
+```
+A note to those who care about it: WordPress Core currently does not natively support custom bulk actions, so the implementation here is kind of hacky and, in terms of the UI, relies on a few lines of JavaScript. Just something to be aware of :)
 
 ### `help`
 
