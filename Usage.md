@@ -43,9 +43,11 @@ Components can be nested (i.e. a component can be a child of another component).
 
 * Menu
     * PostType
-        * Taxonomy
         * Metabox
             * Field
+        * Taxonomy
+            * TermMetabox
+                * TermField
 
 This means that, for example, the components you put at the top level of your components array must always be components of type 'Menu'. To nest a component into another one, you have to include an additional array key in the parent's properties array which is a plural string that refers to the type of the component you're adding. For example, if you want to include one or more Metabox components in a PostType component, you need to add an array with the key 'metaboxes' in the post type's properties and put all the metaboxes inside it. But now, enough for the talking - examples probably show you more than the most eloquently written documentation can.
 
